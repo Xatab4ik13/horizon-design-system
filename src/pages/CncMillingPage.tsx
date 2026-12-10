@@ -11,7 +11,7 @@ import { CNC_SERVICE, cncServiceSchema } from "@/data/cnc-service";
 export default function CncMillingPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEO title={CNC_SERVICE.seoTitle} description={CNC_SERVICE.description} canonical={`https://faktura-wood.com${CNC_SERVICE.path}`} jsonLd={[
+      <SEO title={CNC_SERVICE.seoTitle} description={CNC_SERVICE.description} canonical={`https://faktura-wood.com${CNC_SERVICE.path}/`} jsonLd={[
         cncServiceSchema(), buildBreadcrumbJsonLd([{ name: "Главная", url: "/" }, { name: "Услуги", url: "/services" }, { name: CNC_SERVICE.title, url: CNC_SERVICE.path }]),
       ]} />
       <Header />

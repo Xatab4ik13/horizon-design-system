@@ -55,7 +55,7 @@ const SEO = ({
       ? `${effectiveTitle} | ${SITE_NAME}`
       : DEFAULT_TITLE;
   const category = location.pathname === "/catalog" ? new URLSearchParams(location.search).get("category") : null;
-  const canonicalUrl = canonical || `${SITE_URL}${location.pathname}${category ? `?category=${encodeURIComponent(category)}` : ""}`;
+  const canonicalUrl = canonical || `${SITE_URL}${/^\/(blog|services\/cnc-milling)(\/|$)/.test(location.pathname) ? location.pathname.replace(/\/?$/, "/") : location.pathname}${category ? `?category=${encodeURIComponent(category)}` : ""}`;
 
   useEffect(() => {
     document.title = fullTitle;
