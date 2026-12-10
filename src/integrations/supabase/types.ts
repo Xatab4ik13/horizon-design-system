@@ -18,17 +18,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -47,6 +48,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           cover_image?: string | null
@@ -87,6 +89,7 @@ export type Database = {
           name: string
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           contact: string
           created_at?: string
@@ -120,6 +123,7 @@ export type Database = {
           subject: string
           template: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -172,6 +176,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -211,7 +216,7 @@ export type Database = {
           delivery_provider: string | null
           delivery_tracking: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           payment_id: string | null
           payment_method: string
           payment_status: string | null
@@ -222,6 +227,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -238,7 +244,7 @@ export type Database = {
           delivery_provider?: string | null
           delivery_tracking?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           payment_id?: string | null
           payment_method: string
           payment_status?: string | null
@@ -265,7 +271,7 @@ export type Database = {
           delivery_provider?: string | null
           delivery_tracking?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           payment_id?: string | null
           payment_method?: string
           payment_status?: string | null
@@ -294,6 +300,7 @@ export type Database = {
           raw_response: Json | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           created_at?: string
@@ -348,6 +355,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -396,7 +404,7 @@ export type Database = {
           manufacturer: string | null
           material: string | null
           name: string
-          options: Json
+          options: NonNullable<Json>
           package_info: string | null
           price: number
           sku: string | null
@@ -409,6 +417,7 @@ export type Database = {
           width_cm: number | null
           wood_species: string | null
         }
+        ComputedFields: never
         Insert: {
           ar_glb_url?: string | null
           ar_usdz_url?: string | null
@@ -428,7 +437,7 @@ export type Database = {
           manufacturer?: string | null
           material?: string | null
           name: string
-          options?: Json
+          options?: NonNullable<Json>
           package_info?: string | null
           price?: number
           sku?: string | null
@@ -460,7 +469,7 @@ export type Database = {
           manufacturer?: string | null
           material?: string | null
           name?: string
-          options?: Json
+          options?: NonNullable<Json>
           package_info?: string | null
           price?: number
           sku?: string | null
@@ -485,6 +494,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           first_name?: string | null
@@ -517,6 +527,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -546,7 +557,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      expire_unpaid_orders: { Args: never; Returns: number }
+      expire_unpaid_orders: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never
