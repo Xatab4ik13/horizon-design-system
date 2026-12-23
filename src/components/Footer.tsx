@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Logo from "@/components/Logo";
 import { useHomepageContent } from "@/hooks/useSiteContent";
+import pinkbyteOnDark from "@/assets/pinkbyte-on-dark.svg.asset.json";
 
 const siteMap = [
   {
@@ -122,13 +123,30 @@ const Footer = () => {
           ))}
         </div>
 
-        <div className="border-t border-border/30 mt-4 pt-3 flex flex-col sm:flex-row items-center justify-between gap-1">
+        <div className="border-t border-border/30 mt-4 pt-3 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-[10px] text-muted-foreground/50">
             {fCopyright}
           </p>
           <p className="text-[10px] text-muted-foreground/40">
             {fPhone} • {fEmail}
           </p>
+          <a
+            href="https://pinkbyte.pro/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Разработано в Pink Byte"
+            className="shrink-0 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+          >
+            <img
+              src={pinkbyteOnDark.url}
+              alt="Разработано в Pink Byte"
+              width={144}
+              height={44}
+              loading="lazy"
+              decoding="async"
+              className="h-8 w-auto"
+            />
+          </a>
         </div>
       </div>
     </footer>
